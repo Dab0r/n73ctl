@@ -48,11 +48,21 @@ Compatibility with other Nokia or Symbian devices is not currently claimed.
 `pipx` keeps `n73ctl` isolated from the distribution's Python packages and
 makes the command available in your user PATH.
 
+
 ### Arch Linux / EndeavourOS
 
-```bash
-sudo pacman -S --needed git python python-pipx libusb usbutils acl
+Install the required system packages:
 
+```bash
+sudo pacman -Syu
+sudo pacman -S --needed git python python-pipx libusb usbutils acl
+```
+
+Note that the pipx package is named `python-pipx` on Arch Linux.
+
+Clone and install:
+
+```bash
 git clone https://github.com/Dab0r/n73ctl.git
 cd n73ctl
 
@@ -60,15 +70,29 @@ pipx install .
 pipx ensurepath
 ```
 
-Open a new shell if `pipx ensurepath` modifies your PATH.
+Restart your terminal or reload your Bash configuration:
 
-Install the USB permission rule from the repository:
+```bash
+source ~/.bashrc
+```
+
+Install the USB permission rule:
 
 ```bash
 sudo ./scripts/setup-usb.sh
 ```
 
-Unplug and reconnect the phone.
+Connect the Nokia N73, select **PC Suite** mode, and verify the installation:
+
+```bash
+n73ctl --help
+n73ctl probe
+n73ctl info
+n73ctl ls
+```
+
+Tested on EndeavourOS with Python 3.14.7 and n73ctl 0.1.0
+on 2026-12-01, using a fresh clone from GitHub.
 
 ### Debian / Ubuntu
 
