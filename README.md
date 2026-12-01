@@ -31,25 +31,6 @@ behaviour: the N73 does not tolerate parallel sessions on the same channel.
 - Debug USB communication with detailed packet tracing.
 - Run without root privileges after initial USB permission setup.
 
-## Status
-
-Tested on a physical Nokia N73 on 2026-11-30.
-
-| Operation | Status |
-|---|---|
-| USB device discovery, both CDC-OBEX channels | ✅ |
-| CONNECT + Folder Browsing (FBS) | ✅ Channel 1, "PC Suite Services" |
-| Directory listing and recursive `tree` | ✅ |
-| `put` / `get` (30 KiB and 200 KiB) | ✅ SHA-256 checksums match |
-| `mkdir` / `rm` | ✅ |
-| Transfer SIS / JAR installation packages | ✅ Manual installation on the phone |
-| Automatic installer launch from the PC | ❌ Not supported |
-| Access to miniSD storage (`E:/`) | ⚪ Untested |
-| Other Nokia models | ⚪ Untested |
-
-The complete test journal, checksums, and firmware quirks are documented in
-[docs/validation.md](docs/validation.md).
-
 ## Requirements
 
 - Nokia N73 and a compatible USB cable.
