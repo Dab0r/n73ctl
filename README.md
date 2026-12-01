@@ -12,6 +12,17 @@ No Windows, no Nokia PC Suite, no GUI, no firmware flashing.
 > while the project direction, requirements, and real-world testing on a
 > physical Nokia N73 were handled by me.
 
+
+## Demo
+
+![n73ctl running on EndeavourOS with a Nokia N73](docs/images/demo.webp)
+
+*n73ctl running on EndeavourOS with a physical Nokia N73.
+The demonstration shows directory browsing, file editing on Linux,
+and successful file transfer to the phone over USB OBEX.*
+
+
+
 `n73ctl` uses `pyusb` for USB transport and a vendored copy of
 [PyOBEX](https://gitlab.com/dboddie/pyobex) for OBEX messages. USB channel
 discovery, transport, path handling, and the command-line interface are
@@ -31,9 +42,11 @@ behaviour: the N73 does not tolerate parallel sessions on the same channel.
 - Debug USB communication with detailed packet tracing.
 - Run without root privileges after initial USB permission setup.
 
+
 ## Requirements
 
-- Nokia N73 and a compatible USB cable.
+- Nokia N73 (Symbian 9.1, S60 3rd Edition).
+- Nokia DKU-2 or CA-53 USB data cable, or a compatible equivalent.
 - USB connection mode set to **PC Suite**.
 - Linux with `libusb`.
 - Python 3.10 or newer.
@@ -42,6 +55,30 @@ behaviour: the N73 does not tolerate parallel sessions on the same channel.
 
 The tool is intentionally restricted to the Nokia N73 USB product ID.
 Compatibility with other Nokia or Symbian devices is not currently claimed.
+
+### USB data cable
+
+The Nokia N73 uses Nokia's proprietary Pop-Port connector.
+
+To communicate with the phone, use one of the following USB data cables:
+
+- **Nokia DKU-2**
+- **Nokia CA-53**
+
+Compatible third-party data cables may also work, provided they support
+USB data transfer.
+
+A charging-only cable will not work. The phone must be connected in
+**PC Suite** mode, not Data Transfer mode.
+
+You can verify that Linux detects the phone by running:
+
+```bash
+lsusb -d 0421:0486
+```
+
+If no device appears, check the cable, USB connection mode, and physical
+condition of the phone's Pop-Port connector.
 
 ## Installation
 
