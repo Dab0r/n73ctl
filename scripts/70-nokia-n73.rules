@@ -1,0 +1,3 @@
+# n73ctl: Nokia N73 (0421:0486) access for the active local session user.
+# No root is needed by the CLI; systemd-logind grants the ACL via uaccess.
+SUBSYSTEM=="usb", ATTR{idVendor}=="0421", ATTR{idProduct}=="0486", TAG+="uaccess"
